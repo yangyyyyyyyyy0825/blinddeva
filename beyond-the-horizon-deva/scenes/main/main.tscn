@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3 uid="uid://0u8g6vcw3yve"]
+
+[ext_resource type="Script" uid="uid://dyc5groa7xl5u" path="res://scripts/core/game_session.gd" id="1_hyk8p"]
+[ext_resource type="PackedScene" uid="uid://dkkkjbm42ldna" path="res://scenes/main/world.tscn" id="1_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://dqpc3101rd1wm" path="res://scenes/prefabs/player.tscn" id="2_l3cfh"]
+[ext_resource type="Script" uid="uid://26cd0la4p1v0" path="res://scripts/systems/InputHandler.gd" id="4_6q06x"]
+[ext_resource type="Script" uid="uid://dv3jplxbtyjl3" path="res://scripts/systems/MistakeTracker.gd" id="6_visual"]
+[ext_resource type="Script" uid="uid://be5bk1571nyqa" path="res://scripts/systems/VisualEffects.gd" id="7_visual"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/ParticleClear.tscn" id="9_particle_clear"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_group_ = true
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="World" parent="." instance=ExtResource("1_k2fmo")]
+
+[node name="Player" parent="." node_paths=PackedStringArray("visual_effects") instance=ExtResource("2_l3cfh")]
+visual_effects = NodePath("../VisualEffects")
+
+[node name="GameSession" type="Node" parent="." node_paths=PackedStringArray("player", "world", "hud", "input_handler", "mistake_tracker")]
+script = ExtResource("1_hyk8p")
+player = NodePath("../Player")
+world = NodePath("../World")
+hud = NodePath("../HUD")
+input_handler = NodePath("../InputHandler")
+mistake_tracker = NodePath("../MistakeTracker")
+
+[node name="InputHandler" type="Node" parent="." node_paths=PackedStringArray("world", "mistake_tracker", "game_session", "visual_effects")]
+script = ExtResource("4_6q06x")
+world = NodePath("../World")
+mistake_tracker = NodePath("../MistakeTracker")
+game_session = NodePath("../GameSession")
+visual_effects = NodePath("../VisualEffects")
+
+[node name="MistakeTracker" type="Node" parent="."]
+script = ExtResource("6_visual")
+
+[node name="VisualEffects" type="Node" parent="."]
+script = ExtResource("7_visual")
+clear_effect_scene = ExtResource("9_particle_clear")
+collision_effect_scene = ExtResource("9_particle_clear")
+
+[node name="FogLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="FogRect" type="ColorRect" parent="FogLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

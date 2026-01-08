@@ -1,0 +1,55 @@
+[
+  {
+    "name": "安静小区",
+    "duration": 12,
+    "base_speed": 80,
+    "density": 0.3,
+    "obstacles": [
+      "bike",
+      "trash-can"
+    ],
+    "description": "清晨的小区街道，行人稀少"
+  },
+  {
+    "name": "早市街道",
+    "duration": 15,
+    "base_speed": 180,
+    "density": 1.2,
+    "obstacles": [
+      "bike",
+      "turd",
+      "shop",
+      "car",
+      "traffic-cone"
+    ],
+    "description": "热闹的早市，摊位林立"
+  },
+  {
+    "name": "商业区",
+    "duration": 12,
+    "base_speed": 280,
+    "density": 1.8,
+    "obstacles": [
+      "car",
+      "bike",
+      "traffic-cone",
+      "trash-can",
+      "shop",
+      "turd"
+    ],
+    "description": "繁忙的商业区，车流密集"
+  },
+  {
+    "name": "学校门口",
+    "duration": 8,
+    "base_speed": 150,
+    "density": 1.0,
+    "obstacles": [
+      "bike",
+      "car",
+      "trash-can",
+      "traffic-cone"
+    ],
+    "description": "放学时的校门口，孩子们嬉戏"
+  }
+]
